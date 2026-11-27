@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<!-- ===== Destaque ===== -->
+<section class="hero quadriculado">
+    <div class="container hero__conteudo">
+        <span class="enfeite enfeite--cereja">🍒</span>
+        <span class="enfeite enfeite--balao">💬</span>
+        <h1>
+            <span class="hero__sans"><mark>sua saúde íntima</mark></span>
+            <span class="hero__serif">sem tabu e</span>
+            <span class="hero__serif">sem mistério</span>
+        </h1>
+        <span class="adesivo adesivo--azul hero__adesivo">informação simples<br>e acolhedora</span>
+        <a href="{{ url_for('chatbot') }}" class="botao">Falar com a assistente</a>
+    </div>
+</section>
+
+<!-- Faixa que corre na tela (só com CSS) -->
+<div class="faixa-rolando" aria-hidden="true">
+    <div class="faixa-rolando__trilho">
+        {% for i in range(2) %}
+        <span>saúde da mulher sem tabu | informação com fonte | fale com quem entende | saúde da mulher sem tabu | informação com fonte | fale com quem entende |&nbsp;</span>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ===== Boas-vindas ===== -->
+<section class="secao container centro">
+    <p class="rotulo">✦ bem-vinda ao herhealth</p>
+    <h2 class="titulo-secao">Para quem tem dúvidas, vergonha de perguntar <br>ou só quer entender o próprio corpo.</h2>
+    <p class="subtitulo">Conteúdo em linguagem simples, uma comunidade acolhedora e uma assistente que ajuda você a saber quando e onde procurar atendimento.</p>
+
+    <div class="recursos">
+        <span class="adesivo adesivo--rosa recursos__adesivo">o cantinho da<br>saúde feminina</span>
+        <article class="recurso recurso--rosa">
+            <div class="foto foto--1">📚</div>
+            <div class="recurso__texto">
+                <h3>Leia o blog</h3>
+                <p>Postagens sobre ciclo, infecções, hormônios e menopausa, sempre com fonte.</p>
+                <a href="#postagens" class="botao botao--claro">Ver postagens</a>
+            </div>
+        </article>
+        <article class="recurso recurso--azul">
+            <div class="foto foto--2">🤖</div>
+            <div class="recurso__texto">
+                <h3>Fale com a assistente</h3>
+                <p>Conte o que está sentindo e descubra qual especialista procurar.</p>
+                <a href="{{ url_for('chatbot') }}" class="botao botao--claro">Abrir chatbot</a>
+            </div>
+        </article>
+        <article class="recurso recurso--verde">
+            <div class="foto foto--3">💞</div>
+            <div class="recurso__texto">
+                <h3>Troque experiências</h3>
+                <p>Comente, responda e descubra que você não está sozinha.</p>
+                <a href="{{ url_for('postagem', id_postagem=1) }}" class="botao botao--claro">Ver comentários</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- ===== Postagens ===== -->
+<section class="secao container" id="postagens">
+    <p class="rotulo">blog</p>
+    <h2 class="titulo-serif">últimas postagens</h2>
+
+    <nav class="filtros" aria-label="Filtrar por categoria">
+        <a href="{{ url_for('inicio', _anchor='postagens') }}" class="filtro {{ 'ativo' if not categoria_atual }}">Todas</a>
+        {% for c in categorias %}
+            <a href="{{ url_for('inicio', categoria=c.slug, _anchor='postagens') }}"
+               class="filtro {{ 'ativo' if categoria_atual and categoria_atual.slug == c.slug }}">{{ c.nome }}</a>
+        {% endfor %}
+    </nav>
+
+    <div class="lista-posts">
+        {% for p in postagens %}
+            <article class="card card--{{ ['rosa', 'azul', 'verde'][loop.index0 % 3] }}">
+                <span class="etiqueta">{{ p.categoria.nome }}</span>
+                <h3><a href="{{ url_for('postagem', id_postagem=p.id_postagem) }}">{{ p.titulo }}</a></h3>
+                <p>{{ p.resumo }}</p>
+                <div class="card__info">
+                    <span>{{ p.autora.nome }} · {{ p.data_publicacao }}</span>
+                    <span>♥ {{ p.curtidas }} · 💬 {{ p.qtd_comentarios }}</span>
+                </div>
+            </article>
+        {% else %}
+            <p>Nenhuma postagem nesta categoria ainda.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ===== Chamada do chatbot ===== -->
+<section class="secao container chamada">
+    <div class="chamada__texto">
+        <span class="adesivo adesivo--azul chamada__adesivo">sua assistente<br>de bolso</span>
+        <p class="rotulo">chatbot</p>
+        <h2 class="titulo-serif">não sabe a quem recorrer? <span class="enfeite-inline">🪩</span></h2>
+        <p class="chamada__destaque">Conte o que está sentindo e a assistente indica qual especialista procurar e com que urgência.</p>
+        <p>Ela não faz diagnóstico e não substitui uma consulta, mas ajuda você a dar o primeiro passo.</p>
+        <a href="{{ url_for('chatbot') }}" class="botao">Começar uma conversa</a>
+    </div>
+    <div class="foto foto--grande">🌸</div>
+</section>
+
+<!-- ===== Comunidade ===== -->
+<section class="comunidade quadriculado quadriculado--rosa">
+    <div class="container">
+        <h2 class="titulo-secao centro">a comunidade diz</h2>
+        <div class="depoimentos">
+            {% for d in depoimentos %}
+                <article class="depoimento">
+                    <div class="avatar">{{ d.autora.nome[0] }}</div>
+                    <h3>{{ d.autora.nome }}</h3>
+                    <p>“{{ d.texto }}”</p>
+                    <a href="{{ url_for('postagem', id_postagem=d.id_postagem) }}" class="rotulo">em: {{ d.postagem.titulo[:32] }}…</a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,432 @@
+=====================================================================
+  HERHEALTH - ROTEIRO DO PROJETO
+  Como o projeto foi criado e como ele funciona
+  Francis Oliveira e Fabiano Xavier - ADS, 2º semestre - 2026
+=====================================================================
+
+Este roteiro serve para explicar o projeto a qualquer pessoa, mesmo
+quem não é da área de tecnologia. Ele segue a ordem em que tudo foi
+feito: da ideia até o site funcionando.
+
+
+---------------------------------------------------------------------
+1. O QUE É O PROJETO
+---------------------------------------------------------------------
+
+O HerHealth é um site informativo, no estilo de blog, sobre a saúde
+do sistema reprodutor feminino. Ele tem três partes principais:
+
+  - Blog: postagens em linguagem simples, separadas por categoria
+    (ciclo menstrual, infecções, hormônios, menopausa, consultas),
+    sempre com fonte.
+  - Comunidade: comentários e respostas nas postagens.
+  - Chatbot: uma assistente onde a pessoa descreve o que está
+    sentindo, sem precisar de login. A ideia final é que ela indique
+    qual especialista procurar e com que urgência. Nesta versão, ela
+    sempre responde que ainda não tem dados para se basear.
+
+Objetivo principal: espalhar informação confiável sobre saúde
+feminina e ajudar a tratar o assunto com mais naturalidade.
+
+Importante: o site NÃO faz diagnóstico, NÃO indica remédio e NÃO
+substitui consulta médica. Esse aviso aparece no rodapé de todas as
+páginas e no topo do chatbot.
+
+Obs.: o projeto começou com o nome provisório "Entre Nós" e depois
+passou a se chamar "HerHealth". Todos os arquivos já usam o nome novo.
+
+
+---------------------------------------------------------------------
+2. COMO O PROJETO FOI CRIADO (PASSO A PASSO)
+---------------------------------------------------------------------
+
+O projeto foi feito com a ajuda de uma IA (Claude), em várias etapas.
+Cada etapa foi um pedido (prompt) diferente, e uma etapa aproveitava
+o resultado da anterior.
+
+  Etapa 1 - Documentação
+    Pedimos objetivos, público-alvo, MER, diagrama de casos de uso,
+    planejamento no Kanban e um README.
+
+  Etapa 2 - Ajustes na documentação
+    Pedimos o MER no estilo do brModelo, o README em .md, os nomes
+    da dupla e um tom mais simples, adequado ao 2º semestre.
+
+  Etapa 3 - Trello
+    Perguntamos como importar os cards para um quadro já existente.
+
+  Etapa 4 - Site
+    Pedimos o site com base na documentação, só com parte das
+    funcionalidades, com posts e comentários fictícios e o chatbot
+    com uma resposta fixa.
+
+  Etapa 5 - Identidade visual
+    Mandamos uma imagem de referência e pedimos para mudar o visual
+    e o nome para HerHealth.
+
+  Etapa 6 - Este roteiro.
+
+  Etapa 7 - Revisão geral
+    Pedimos para conferir se tudo estava atualizado. A revisão achou
+    diferenças entre a documentação e o site (nome antigo, chatbot
+    que exigia login só no papel, Kanban marcando como pronto o que
+    não estava). Decidimos que o chatbot NÃO exige login e alinhamos
+    README, MER, casos de uso, Kanban, roteiro e código.
+
+  Etapa 8 - Organização da entrega
+    Juntamos objetivos, MER e casos de uso em um único documento
+    (Documentacao_HerHealth.docx) e reunimos os arquivos em uma
+    pasta só. Os arquivos do Kanban ficaram separados.
+
+
+---------------------------------------------------------------------
+3. COMO OS PROMPTS FORAM ESTRUTURADOS
+---------------------------------------------------------------------
+
+O pedido principal (o da documentação) foi montado em blocos, e isso
+fez a resposta sair bem mais próxima do que queríamos:
+
+  a) CONTEXTO - o que é o projeto
+     "um site de informação sobre saúde da mulher, parecido com um
+     blog, sem cunho medicinal, com posts e comentários"
+
+  b) DIFERENCIAL - o que torna o projeto único
+     "um chatbot onde a mulher descreve seus sintomas e o agente a
+     norteia sobre como procurar um ginecologista"
+
+  c) OBJETIVO - para que serve
+     "popularizar o conhecimento sobre saúde feminina e contribuir
+     para a normalização do assunto"
+
+  d) RESTRIÇÕES - o que NÃO fazer
+     "não escreva código de fato", "linguagem de TCC"
+
+  e) ENTREGAS - lista do que queríamos
+     objetivos, público-alvo, README, MER (com 1:1, 1:N...), caso de
+     uso e cards do Kanban para o Trello
+
+  f) ORDEM - em que sequência fazer
+     "os aspectos técnicos do README vêm depois da aplicação no
+     projeto, deixe essa parte por último"
+
+  g) CONFIRMAÇÃO - pedir perguntas antes de começar
+     "não prossiga sem tirar dúvidas"
+
+Por que o item (g) foi importante: antes de criar qualquer arquivo,
+a IA perguntou o formato dos arquivos (Word), como queríamos os
+diagramas (imagem e texto), como levar os cards ao Trello (CSV) e
+como era a equipe (dupla, um semestre). Isso evitou refazer tudo
+depois.
+
+Nos pedidos seguintes usamos a mesma ideia, mas de forma curta:
+
+  - Pedido do site:
+      Base:        "com base na documentação criada"
+      Limite:      "não crie todas as funcionalidades"
+      Conteúdo:    "comentários fictícios em posts fictícios"
+      Regra:       o chatbot pergunta como pode ajudar e sempre
+                   responde que não tem dados
+      Tecnologias: "html, css, o mínimo possível de javascript e
+                   python onde conseguir"
+
+  - Pedido do visual:
+      mandamos uma imagem de referência, em vez de descrever o
+      estilo em palavras, e avisamos que tudo bem se não desse para
+      colocar fotos.
+
+Dica que aprendemos: pedir em partes e corrigir aos poucos funciona
+melhor do que tentar acertar tudo em um único prompt enorme.
+
+
+---------------------------------------------------------------------
+4. POR QUE ESSAS LINGUAGENS
+---------------------------------------------------------------------
+
+  PYTHON
+    - É a linguagem que mais usamos no curso, então é fácil de ler
+      e de explicar.
+    - Pedimos "Python onde conseguir", então toda a lógica ficou
+      nele: separar postagens por categoria, juntar comentários com
+      respostas e responder no chatbot.
+
+  FLASK (biblioteca de Python para sites)
+    - É simples e pequeno: um site inteiro cabe em um arquivo
+      (app.py).
+    - Cada página é só uma função Python ligada a um endereço.
+    - Já vem com o Jinja, que coloca os dados do Python dentro do
+      HTML.
+
+  HTML (com Jinja)
+    - Monta a estrutura das páginas: títulos, textos, botões e
+      formulários.
+    - O Jinja permite repetir blocos ({% for %}), mostrar algo só em
+      certas condições ({% if %}) e reaproveitar o topo e o rodapé
+      em todas as páginas ({% extends %}).
+
+  CSS
+    - Cuida de todo o visual: cores, fontes, fundo quadriculado,
+      cartões e balões do chat.
+    - Também faz a faixa verde correr na tela (animação feita só com
+      CSS).
+
+  JAVASCRIPT: NÃO FOI USADO
+    O pedido era usar o mínimo possível, e conseguimos usar zero.
+    Algumas coisas que normalmente seriam feitas com JavaScript foram
+    resolvidas de outro jeito:
+      - Enviar mensagem no chat: formulário HTML comum, e o Python
+        responde.
+      - Rolar até a última mensagem: depois do envio, o endereço
+        termina em "#fim" e o navegador pula sozinho até o fim da
+        conversa.
+      - Faixa animada: CSS (@keyframes).
+      - Filtro de categorias: links comuns com "?categoria=...".
+
+  SEM BANCO DE DADOS (por enquanto)
+    Os dados ficam em listas dentro do arquivo dados.py, mas com os
+    mesmos nomes de entidades e campos do MER (id_usuaria,
+    id_postagem, id_comentario_pai...). Assim, trocar por um banco
+    real depois dá pouco trabalho.
+
+
+---------------------------------------------------------------------
+5. ROTAS (ENDEREÇOS DO SITE) E O RACIOCÍNIO POR TRÁS DELAS
+---------------------------------------------------------------------
+
+Uma "rota" é um endereço do site ligado a uma função Python. Quando
+alguém acessa o endereço, o Flask chama a função, e ela devolve a
+página pronta.
+
+As rotas foram pensadas a partir dos CASOS DE USO da documentação:
+cada rota atende um ou mais casos de uso.
+
+  ROTA                 MÉTODO     O QUE FAZ                  CASO DE USO
+  -------------------  ---------  -------------------------  -----------
+  /                    GET        Página inicial e lista     UC01, UC02
+                                  de postagens
+  /?categoria=slug     GET        Mesma página, filtrada     UC02
+                                  por categoria
+  /postagem/<id>       GET        Uma postagem com seus      UC01
+                                  comentários
+  /chatbot             GET        Mostra a conversa e o      UC03, UC04
+                                  aviso
+  /chatbot             POST       Recebe a mensagem e        UC03, UC05
+                                  responde                   (resposta padrão)
+  /chatbot/nova        POST       Apaga a conversa e         UC07
+                                  recomeça
+  /sobre               GET        Página institucional       -
+  (qualquer outra)     -          Página "não encontrada"    -
+                                  (erro 404)
+
+Por que cada decisão:
+
+  1) Filtro por categoria como "?categoria=" e não uma rota nova
+     Filtrar não cria uma página diferente; é a mesma lista com
+     menos itens. Por isso usamos um parâmetro na mesma rota "/".
+     Se a categoria não existir, o site simplesmente mostra todas
+     as postagens.
+
+  2) "/postagem/<id>" com o número da postagem
+     O número vem do campo id_postagem do MER. Assim cada postagem
+     tem um endereço próprio, que pode ser compartilhado. Se o
+     número não existir, o site mostra a página 404.
+
+  3) GET para ler e POST para enviar
+     GET serve para pegar informação (abrir uma página). POST serve
+     para mandar informação (a mensagem do chat). Por isso o
+     /chatbot aceita os dois: GET para ver a conversa e POST para
+     enviar mensagem.
+
+  4) Redirecionar depois do POST (padrão PRG: Post/Redirect/Get)
+     Depois de receber a mensagem, o site não devolve a página
+     direto: ele redireciona para /chatbot#fim. Isso evita que, ao
+     apertar F5, o navegador reenvie a mesma mensagem. O "#fim" faz
+     a página rolar até a última mensagem sem precisar de
+     JavaScript.
+
+  5) "Nova conversa" como POST
+     Apagar a conversa muda alguma coisa no site, então usamos POST,
+     que é o método certo para ações. Se fosse GET, bastaria abrir o
+     link para apagar a conversa.
+
+  6) Onde a conversa fica guardada
+     Na "sessão" do Flask: um espaço guardado no navegador da
+     pessoa (por meio de um cookie protegido). Cada pessoa vê só a
+     própria conversa, sem precisar de banco de dados nem de login.
+
+  7) Por que o chatbot não exige login
+     Foi uma decisão do projeto: quem tem vergonha de falar sobre
+     saúde íntima não deveria ter que se cadastrar para pedir
+     orientação, e assim a conversa não fica ligada a nome ou
+     e-mail. Por isso, no diagrama de casos de uso o chatbot está
+     ligado à Visitante, e no MER a CONVERSA não se liga à USUARIA.
+
+  8) Rotas que ficaram de fora
+     Login, cadastro, publicar, comentar, curtir e a área da
+     moderadora (UC08 a UC16) não foram feitos, porque o pedido foi
+     "não crie todas as funcionalidades". Na página da postagem, o campo de
+     comentário aparece desativado com a mensagem "Faça login para
+     comentar", mostrando onde essa função vai entrar.
+
+
+---------------------------------------------------------------------
+6. COMO O CHATBOT FUNCIONA (PASSO A PASSO)
+---------------------------------------------------------------------
+
+  1. A pessoa abre /chatbot (GET). Não precisa de login.
+  2. Se ainda não existe conversa na sessão, o Python cria uma com a
+     mensagem: "Olá! Eu sou a assistente do HerHealth. Como posso te
+     ajudar hoje?"
+  3. A pessoa escreve e clica em Enviar. O formulário manda a
+     mensagem para /chatbot (POST).
+  4. O Python adiciona a mensagem dela à conversa e, logo depois, a
+     resposta fixa: "Desculpe, ainda não consigo responder, porque
+     não tenho dados para me basear..."
+     Mensagens vazias são ignoradas.
+  5. O site redireciona para /chatbot#fim, a página recarrega e
+     mostra a conversa atualizada, já rolada até o fim.
+  6. O botão "Nova conversa" (POST em /chatbot/nova) apaga a sessão,
+     e tudo recomeça do passo 2.
+
+No futuro, só o passo 4 muda: em vez da resposta fixa, o Python
+consulta a lista de sintomas e doenças (prevista no MER) e um
+serviço de IA para montar a orientação.
+
+
+---------------------------------------------------------------------
+7. O QUE CADA ARQUIVO REPRESENTA
+---------------------------------------------------------------------
+
+  site_herhealth/            (conteúdo do arquivo site_herhealth.zip)
+  │
+  ├── app.py
+  │     O "cérebro" do site. Cria o aplicativo Flask, define todas
+  │     as rotas e a lógica:
+  │       - funções de apoio que juntam postagem + autora + categoria
+  │         e comentários + respostas;
+  │       - a escolha dos comentários da seção "a comunidade diz";
+  │       - o funcionamento do chatbot (mensagem inicial, resposta
+  │         fixa e sessão).
+  │
+  ├── dados.py
+  │     Faz o papel do banco de dados. Tem as listas USUARIAS,
+  │     CATEGORIAS, POSTAGENS e COMENTARIOS, com os mesmos nomes do
+  │     MER (inclusive resumo e slug). Todo o conteúdo é fictício.
+  │     O campo id_comentario_pai liga uma resposta ao comentário
+  │     original (o autorrelacionamento do MER). O conteúdo de cada
+  │     postagem é um texto só, com parágrafos separados por linha
+  │     em branco, igual ao campo TEXT do MER. As curtidas aparecem
+  │     só como número; no banco viriam da tabela CURTIDA.
+  │
+  ├── requirements.txt
+  │     Lista o que precisa ser instalado para rodar o site (só o
+  │     Flask). Usado no comando "pip install -r requirements.txt".
+  │
+  ├── COMO_RODAR.md
+  │     Passo a passo para instalar e abrir o site, a estrutura das
+  │     pastas e o que já funciona e o que ainda falta.
+  │
+  ├── templates/              (páginas HTML com Jinja)
+  │   ├── base.html      Molde comum a todas as páginas: faixa azul,
+  │   │                  menu, rodapé com o aviso e as fontes. As
+  │   │                  outras páginas "herdam" este molde e só
+  │   │                  preenchem o miolo.
+  │   ├── index.html     Página inicial: título principal, faixa
+  │   │                  animada, os 3 cartões (blog, chatbot,
+  │   │                  comunidade), lista de postagens com filtro,
+  │   │                  chamada do chatbot e "a comunidade diz".
+  │   ├── postagem.html  Uma postagem completa, com fonte, curtidas,
+  │   │                  comentários e respostas, e o formulário de
+  │   │                  comentário desativado.
+  │   ├── chatbot.html   Tela do chat: aviso, balões de mensagem,
+  │   │                  campo para escrever e botão "Nova conversa".
+  │   ├── sobre.html     Explica o projeto e quem fez.
+  │   └── 404.html       Aparece quando o endereço não existe.
+  │
+  └── static/css/style.css
+        Todo o visual do site, organizado por partes (cores, menu,
+        botões, página inicial, postagem, comentários, chatbot,
+        rodapé e versão para celular). As cores ficam em variáveis no
+        topo (--rosa, --azul, --verde...), então dá para mudar a
+        paleta inteira em um lugar só.
+
+  Outros arquivos da pasta Projeto_HerHealth:
+    README.md                    Visão geral e conteúdos do semestre
+                                 aplicados
+    ROTEIRO_DO_PROJETO.txt       Este roteiro
+    Documentacao_HerHealth.docx  Documentação em um só arquivo:
+                                 1) objetivos e público-alvo,
+                                 2) MER conceitual e lógico,
+                                 3) diagrama e casos de uso
+    img/                         Imagens dos diagramas
+    site_herhealth.zip           Código do site
+
+  Os arquivos do Kanban (planejamento e cards para o Trello) são
+  entregues separadamente.
+
+
+---------------------------------------------------------------------
+8. COMO A DOCUMENTAÇÃO VIROU CÓDIGO
+---------------------------------------------------------------------
+
+  - CASOS DE USO viraram ROTAS
+      UC01 Ler postagens      -> "/" e "/postagem/<id>"
+      UC02 Buscar             -> "/?categoria="
+      UC03 Chatbot (+ UC04)   -> "/chatbot"
+      UC07 Nova conversa      -> "/chatbot/nova"
+    No app.py, cada rota tem um comentário dizendo qual caso de uso
+    ela atende. A parte 3 do Documentacao_HerHealth.docx tem uma coluna "No site"
+    mostrando o que está pronto, parcial ou faltando.
+
+  - MER virou DADOS
+      As entidades USUARIA, CATEGORIA, POSTAGEM e COMENTARIO viraram
+      as listas em dados.py, com os mesmos campos. As ligações 1:N
+      (uma postagem tem vários comentários) são feitas pelos campos
+      id_. CONVERSA e MENSAGEM ficam na sessão do navegador. SINTOMA,
+      DOENCA e ORIENTACAO serão usadas quando o chatbot orientar de
+      verdade.
+
+  - KANBAN organizou o TRABALHO
+      Os cards da etapa 4 (C14 a C20) são exatamente as partes que
+      foram construídas no protótipo. O que ainda falta (banco,
+      login, moderação, chatbot com IA) está no Backlog (B01 a B05).
+
+
+---------------------------------------------------------------------
+9. COMO RODAR
+---------------------------------------------------------------------
+
+  1. Instale o Python 3 e descompacte o arquivo site_herhealth.zip.
+  2. Abra o terminal dentro da pasta site_herhealth.
+  3. Digite: pip install -r requirements.txt
+  4. Digite: python app.py
+  5. Abra no navegador: http://127.0.0.1:5000
+
+
+---------------------------------------------------------------------
+10. LIMITAÇÕES E PRÓXIMOS PASSOS
+---------------------------------------------------------------------
+
+  Ainda não existe:
+    - cadastro e login;
+    - publicar, comentar e curtir de verdade;
+    - área da moderadora;
+    - banco de dados (os dados estão fixos em dados.py);
+    - chatbot com inteligência real (hoje a resposta é fixa).
+
+  Problema conhecido:
+    Se o chatbot foi aberto numa versão antiga do site, a saudação
+    antiga pode continuar aparecendo, porque a conversa fica salva
+    na sessão do navegador. Clicar em "Nova conversa" resolve. A
+    correção está no card C23 do Kanban.
+
+  Próximos passos naturais:
+    1. Trocar dados.py por um banco (ex.: SQLite ou MySQL) usando o
+       modelo lógico do MER.
+    2. Criar cadastro e login (com verificação de idade, como a
+       documentação prevê) para publicar, comentar e curtir. O
+       chatbot continua sem login.
+    3. Ativar publicação, comentários e curtidas.
+    4. Ligar o chatbot à lista de sintomas e doenças e a um serviço
+       de IA, mantendo o aviso de que ele não faz diagnóstico.
+
+=====================================================================

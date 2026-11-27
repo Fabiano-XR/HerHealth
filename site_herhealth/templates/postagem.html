@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ postagem.titulo }}{% endblock %}
+
+{% block conteudo %}
+<section class="pagina container">
+    <a href="{{ url_for('inicio', _anchor='postagens') }}" class="voltar">← voltar para o blog</a>
+
+    <article class="post">
+        <div class="foto foto--capa">📖</div>
+        <a href="{{ url_for('inicio', categoria=postagem.categoria.slug, _anchor='postagens') }}" class="etiqueta">{{ postagem.categoria.nome }}</a>
+        <h1 class="titulo-serif">{{ postagem.titulo }}</h1>
+        <p class="rotulo">por {{ postagem.autora.nome }} · {{ postagem.data_publicacao }}</p>
+
+        {% for paragrafo in postagem.conteudo.split('\n\n') %}
+            <p>{{ paragrafo }}</p>
+        {% endfor %}
+
+        <p class="post__fonte"><span class="rotulo">fonte:</span> {{ postagem.fonte }}</p>
+        <span class="botao botao--claro">♥ {{ postagem.curtidas }} curtidas</span>
+    </article>
+
+    <section class="comentarios">
+        <h2 class="titulo-serif">comentários ({{ postagem.qtd_comentarios }})</h2>
+
+        {% for c in comentarios %}
+            <div class="comentario">
+                <div class="avatar avatar--pequeno">{{ c.autora.nome[0] }}</div>
+                <div>
+                    <p class="comentario__autora">{{ c.autora.nome }} <span>· {{ c.data }}</span></p>
+                    <p>{{ c.texto }}</p>
+
+                    {% for r in c.respostas %}
+                        <div class="comentario comentario--resposta">
+                            <div class="avatar avatar--pequeno">{{ r.autora.nome[0] }}</div>
+                            <div>
+                                <p class="comentario__autora">{{ r.autora.nome }} <span>· {{ r.data }} · respondeu {{ c.autora.nome }}</span></p>
+                                <p>{{ r.texto }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <p>Ainda não há comentários.</p>
+        {% endfor %}
+
+        <!-- O cadastro e o login ainda não foram feitos, então o formulário fica desativado. -->
+        <form class="form-comentario">
+            <label for="comentario" class="rotulo">deixe seu comentário</label>
+            <textarea id="comentario" rows="3" placeholder="Faça login para comentar." disabled></textarea>
+            <button class="botao" type="button" disabled>Comentar</button>
+        </form>
+    </section>
+</section>
+{% endblock %}

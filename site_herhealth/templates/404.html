@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block titulo %}Página não encontrada{% endblock %}
+
+{% block conteudo %}
+<section class="pagina container">
+    <article class="post centro">
+        <h1 class="titulo-serif">ops, página não encontrada</h1>
+        <p>A página que você procurou não existe.</p>
+        <a href="{{ url_for('inicio') }}" class="botao">Voltar para o início</a>
+    </article>
+</section>
+{% endblock %}

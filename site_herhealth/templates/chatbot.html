@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block titulo %}Chatbot{% endblock %}
+
+{% block conteudo %}
+<section class="pagina container">
+    <div class="chat">
+        <div class="chat__cabecalho">
+            <div>
+                <p class="rotulo">chatbot</p>
+                <h1 class="titulo-serif">sua assistente herhealth</h1>
+                <p>Conte o que está sentindo e eu te ajudo a saber qual especialista procurar.</p>
+            </div>
+            <form action="{{ url_for('nova_conversa') }}" method="post">
+                <button type="submit" class="botao botao--claro">Nova conversa</button>
+            </form>
+        </div>
+
+        <p class="chat__aviso">⚠ O chatbot não faz diagnóstico e não substitui uma consulta. Em caso de dor forte ou sangramento intenso, procure atendimento imediatamente.</p>
+
+        <div class="chat__mensagens quadriculado">
+            {% for m in conversa %}
+                <div class="mensagem mensagem--{{ m.remetente }}">
+                    <span class="mensagem__nome">{{ 'você' if m.remetente == 'usuaria' else 'assistente' }}</span>
+                    <p>{{ m.texto }}</p>
+                </div>
+            {% endfor %}
+            <span id="fim"></span>
+        </div>
+
+        <form class="chat__form" action="{{ url_for('chatbot') }}" method="post">
+            <label for="mensagem" class="escondido">Sua mensagem</label>
+            <input type="text" id="mensagem" name="mensagem" placeholder="Escreva sua mensagem..." autocomplete="off" required autofocus>
+            <button type="submit" class="botao">Enviar</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

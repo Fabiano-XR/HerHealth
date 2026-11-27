@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}HerHealth{% endblock %} | Saúde da Mulher</title>
+    <!-- Fontes do Google: Bricolage Grotesque (títulos), DM Serif Display (destaques) e Space Mono (etiquetas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=DM+Serif+Display&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('chatbot') }}" class="faixa-topo">Novidade: converse com a nossa assistente →</a>
+
+    <header class="container">
+        <div class="topo">
+            <a href="{{ url_for('inicio') }}" class="logo">herhealth<span>.</span></a>
+            <nav class="menu">
+                <a href="{{ url_for('inicio') }}" class="{{ 'ativo' if request.endpoint in ['inicio', 'postagem'] }}">Blog</a>
+                <a href="{{ url_for('chatbot') }}" class="{{ 'ativo' if request.endpoint == 'chatbot' }}">Chatbot</a>
+                <a href="{{ url_for('sobre') }}" class="{{ 'ativo' if request.endpoint == 'sobre' }}">Sobre</a>
+            </nav>
+            <a href="{{ url_for('chatbot') }}" class="botao botao--pequeno">Falar com a assistente</a>
+        </div>
+    </header>
+
+    <main>
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <p class="rodape__logo">herhealth<span>.</span></p>
+            <p><strong>Aviso:</strong> o HerHealth é um site informativo. Não faz diagnóstico, não indica remédios e não substitui uma consulta médica.</p>
+            <p class="rotulo">Projeto de ADS · 2º semestre · Francis Oliveira e Fabiano Xavier · 2026 · Conteúdo fictício</p>
+        </div>
+    </footer>
+</body>
+</html>
