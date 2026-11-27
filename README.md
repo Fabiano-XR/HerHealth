@@ -75,18 +75,8 @@ Com os casos de uso prontos, vimos quais informações o site precisava guardar.
 - **Autorrelacionamento:** um comentário pode responder outro comentário.
 - **CONVERSA não se liga a USUARIA:** como o chatbot não exige login, a conversa é identificada só pela sessão do navegador.
 
-### Kanban
-
-Usamos o Kanban no **Trello** para organizar o trabalho da dupla durante o semestre. O planejamento completo e os cards estão nos arquivos do Kanban, entregues à parte.
-
-- **Colunas:** Backlog, A Fazer, Fazendo e Feito.
-- **25 cards** divididos em 5 etapas (planejamento, modelagem, telas, desenvolvimento do protótipo e testes), mais 8 itens no Backlog (próxima versão e ideias).
-- Cada card tem descrição, checklist, etiqueta, responsável e datas.
-- No máximo 2 cards em "Fazendo" por pessoa, para não começar tudo e não terminar nada.
-- Antes de ir para "Feito", o colega revisava a tarefa.
-
 ### Como os três se ligam
 
-O **diagrama de casos de uso** mostrou o que o site faz. Daí saiu o **MER**, com os dados necessários para isso funcionar. Tudo virou card no **Kanban**, inclusive o próprio trabalho de fazer os diagramas (cards C07 a C10). E no código cada rota do site atende um caso de uso: por exemplo, `/chatbot` é o UC03 e `/chatbot/nova` é o UC07.
+O **diagrama de casos de uso** mostrou o que o site faz. Daí saiu o **MER**, com os dados necessários para isso funcionar. 
 
-Um exemplo de como uma decisão passa pelos três: quando decidimos que o chatbot **não** exigiria login (card C11), ligamos o caso de uso do chatbot à Visitante, tiramos do MER a ligação entre CONVERSA e USUARIA e fizemos a tela do chatbot funcionar sem cadastro (card C17).
+Um exemplo de como uma decisão passa: quando decidimos que o chatbot **não** exigiria login, ligamos o caso de uso do chatbot à Visitante, tiramos do MER a ligação entre CONVERSA e USUARIA e fizemos a tela do chatbot funcionar sem cadastro
