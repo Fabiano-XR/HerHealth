@@ -45,38 +45,34 @@ Cada etapa foi um pedido (prompt) diferente, e uma etapa aproveitava
 o resultado da anterior.
 
   Etapa 1 - Documentação
-    Pedimos objetivos, público-alvo, MER, diagrama de casos de uso,
-    planejamento no Kanban e um README.
+    Pedimos objetivos, público-alvo, MER, diagrama de casos de uso
+    e um README.
 
   Etapa 2 - Ajustes na documentação
     Pedimos o MER no estilo do brModelo, o README em .md, os nomes
     da dupla e um tom mais simples, adequado ao 2º semestre.
 
-  Etapa 3 - Trello
-    Perguntamos como importar os cards para um quadro já existente.
-
-  Etapa 4 - Site
+  Etapa 3 - Site
     Pedimos o site com base na documentação, só com parte das
     funcionalidades, com posts e comentários fictícios e o chatbot
     com uma resposta fixa.
 
-  Etapa 5 - Identidade visual
+  Etapa 4 - Identidade visual
     Mandamos uma imagem de referência e pedimos para mudar o visual
     e o nome para HerHealth.
 
-  Etapa 6 - Este roteiro.
+  Etapa 5 - Este roteiro.
 
-  Etapa 7 - Revisão geral
+  Etapa 6 - Revisão geral
     Pedimos para conferir se tudo estava atualizado. A revisão achou
-    diferenças entre a documentação e o site (nome antigo, chatbot
-    que exigia login só no papel, Kanban marcando como pronto o que
-    não estava). Decidimos que o chatbot NÃO exige login e alinhamos
-    README, MER, casos de uso, Kanban, roteiro e código.
+    diferenças entre a documentação e o site (nome antigo e chatbot
+    que exigia login só no papel). Decidimos que o chatbot NÃO exige
+    login e alinhamos README, MER, casos de uso, roteiro e código.
 
-  Etapa 8 - Organização da entrega
+  Etapa 7 - Organização da entrega
     Juntamos objetivos, MER e casos de uso em um único documento
     (Documentacao_HerHealth.docx) e reunimos os arquivos em uma
-    pasta só. Os arquivos do Kanban ficaram separados.
+    pasta só.
 
 
 ---------------------------------------------------------------------
@@ -102,8 +98,8 @@ fez a resposta sair bem mais próxima do que queríamos:
      "não escreva código de fato", "linguagem de TCC"
 
   e) ENTREGAS - lista do que queríamos
-     objetivos, público-alvo, README, MER (com 1:1, 1:N...), caso de
-     uso e cards do Kanban para o Trello
+     objetivos, público-alvo, README, MER (com 1:1, 1:N...) e casos
+     de uso
 
   f) ORDEM - em que sequência fazer
      "os aspectos técnicos do README vêm depois da aplicação no
@@ -114,9 +110,8 @@ fez a resposta sair bem mais próxima do que queríamos:
 
 Por que o item (g) foi importante: antes de criar qualquer arquivo,
 a IA perguntou o formato dos arquivos (Word), como queríamos os
-diagramas (imagem e texto), como levar os cards ao Trello (CSV) e
-como era a equipe (dupla, um semestre). Isso evitou refazer tudo
-depois.
+diagramas (imagem e texto) e como era a equipe (dupla, um semestre).
+Isso evitou refazer tudo depois.
 
 Nos pedidos seguintes usamos a mesma ideia, mas de forma curta:
 
@@ -360,9 +355,6 @@ serviço de IA para montar a orientação.
     img/                         Imagens dos diagramas
     site_herhealth.zip           Código do site
 
-  Os arquivos do Kanban (planejamento e cards para o Trello) são
-  entregues separadamente.
-
 
 ---------------------------------------------------------------------
 8. COMO A DOCUMENTAÇÃO VIROU CÓDIGO
@@ -385,10 +377,11 @@ serviço de IA para montar a orientação.
       DOENCA e ORIENTACAO serão usadas quando o chatbot orientar de
       verdade.
 
-  - KANBAN organizou o TRABALHO
-      Os cards da etapa 4 (C14 a C20) são exatamente as partes que
-      foram construídas no protótipo. O que ainda falta (banco,
-      login, moderação, chatbot com IA) está no Backlog (B01 a B05).
+  - DOCUMENTAÇÃO orientou o DESENVOLVIMENTO
+      Os casos de uso e o MER ajudaram a definir as rotas, os dados
+      e as funcionalidades do protótipo. Algumas funcionalidades ainda
+      não foram implementadas, como banco de dados, login, moderação
+      e chatbot com inteligência artificial.
 
 
 ---------------------------------------------------------------------
@@ -416,8 +409,7 @@ serviço de IA para montar a orientação.
   Problema conhecido:
     Se o chatbot foi aberto numa versão antiga do site, a saudação
     antiga pode continuar aparecendo, porque a conversa fica salva
-    na sessão do navegador. Clicar em "Nova conversa" resolve. A
-    correção está no card C23 do Kanban.
+    na sessão do navegador. Clicar em "Nova conversa" resolve.
 
   Próximos passos naturais:
     1. Trocar dados.py por um banco (ex.: SQLite ou MySQL) usando o
